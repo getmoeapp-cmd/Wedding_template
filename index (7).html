@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halcyon Point — One wedding at a time on the Long Island Sound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   HALCYON POINT — homepage
+   PHOTOGRAPHY: paste licensed image URLs into the IMG block
+   at the top of the <script>. Six lines. Everything else holds.
+   ============================================================ */
+:root{
+  --ivory:#F3EFE6; --linen:#EAE4D6; --ink:#182220; --ink2:#22302C;
+  --verdigris:#35594F; --bronze:#A5885C; --fog:#77817C;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --sans:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(22px,5.5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+
+.eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:400;line-height:1.06;letter-spacing:.002em}
+h2{font-size:clamp(34px,5.4vw,60px);font-weight:300}
+h2 em,h1 em{font-style:italic}
+.lede{font-size:clamp(16px,1.9vw,19px);color:var(--fog);max-width:58ch;line-height:1.7}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{padding:clamp(72px,10vw,132px) 0}
+.hairline{height:1px;background:linear-gradient(90deg,var(--bronze),transparent);border:0;opacity:.55}
+
+/* ---------- NAV ---------- */
+nav{position:absolute;top:0;left:0;right:0;z-index:40;color:var(--ivory)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:26px var(--pad);max-width:1240px;margin:0 auto}
+.mark{font-family:var(--display);font-size:23px;letter-spacing:.02em;white-space:nowrap}
+.mark i{font-style:italic;color:var(--bronze)}
+.navlinks{display:flex;gap:30px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.navlinks a:hover{color:var(--bronze)}
+@media(max-width:840px){.navlinks{display:none}}
+.navcta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(243,239,230,.5);
+  padding:11px 18px;transition:.2s;white-space:nowrap}
+.navcta:hover{border-color:var(--bronze);color:var(--bronze)}
+
+/* ---------- PHOTO FRAMES (placeholders until IMG urls land) ---------- */
+.ph{position:relative;overflow:hidden;background:var(--ink2)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:18px;background:
+    radial-gradient(120% 90% at 70% 20%, rgba(240,190,124,.34), transparent 55%),
+    linear-gradient(168deg, #59685F 0%, #37504A 34%, #23342F 62%, #131E1B 100%)}
+.ph .fallback:after{content:"";position:absolute;inset:10px;border:1px solid rgba(165,136,92,.4);pointer-events:none}
+.ph .fallback span{position:relative;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(243,239,230,.72);line-height:1.8}
+.ph.warm .fallback{background:
+    radial-gradient(130% 100% at 50% 10%, rgba(255,214,150,.5), transparent 60%),
+    linear-gradient(170deg,#8A6A45 0%,#5C4632 42%,#2C241C 100%)}
+.ph.glass .fallback{background:
+    radial-gradient(120% 80% at 50% 0%, rgba(214,232,214,.4), transparent 55%),
+    linear-gradient(175deg,#6E8272 0%,#44584C 45%,#22302A 100%)}
+.ph.hearth .fallback{background:
+    radial-gradient(100% 90% at 50% 88%, rgba(240,170,90,.42), transparent 55%),
+    linear-gradient(180deg,#3A3730 0%,#28241E 55%,#141110 100%)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ivory)}
+.hero .ph{position:absolute;inset:0}
+.hero .veil{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(19,26,24,.5) 0%,rgba(19,26,24,.08) 40%,rgba(19,26,24,.86) 92%)}
+.heroin{position:relative;z-index:2;padding:0 var(--pad) clamp(40px,6vw,70px);max-width:1240px;margin:0 auto;width:100%}
+.heroin h1{font-size:clamp(42px,7.6vw,92px);max-width:14ch;margin:18px 0 14px;font-weight:300}
+.heroin h1 em{color:#E9D9B8}
+.herosub{max-width:52ch;font-size:clamp(15px,1.9vw,18.5px);color:rgba(243,239,230,.82)}
+
+.checker{margin-top:clamp(28px,4vw,42px);max-width:640px}
+.checklbl{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#E9D9B8;margin-bottom:14px}
+.checkrow{display:flex;gap:0;flex-wrap:wrap;align-items:flex-end;border-bottom:1px solid rgba(243,239,230,.45)}
+.checkrow input[type=date]{flex:1 1 220px;min-width:0;background:transparent;border:0;
+  padding:12px 4px 14px;font-family:var(--display);font-size:clamp(20px,3vw,27px);
+  color:var(--ivory);letter-spacing:.01em;color-scheme:dark}
+.gobtn{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E9D9B8;
+  padding:14px 6px 14px 22px;white-space:nowrap;transition:.2s}
+.gobtn:hover{color:#fff;letter-spacing:.26em}
+.hint{font-size:12px;color:rgba(243,239,230,.58);margin-top:12px;letter-spacing:.03em}
+
+.result{margin-top:20px;background:var(--ivory);color:var(--ink);padding:26px 26px 24px;display:none;
+  border-top:2px solid var(--bronze);box-shadow:0 24px 60px rgba(10,16,14,.4)}
+.result.show{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result .verdict{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);line-height:1.12;font-weight:400}
+.result .verdict i{font-style:italic;color:var(--verdigris)}
+.result .meta{font-size:12px;letter-spacing:.06em;color:var(--fog);margin:8px 0 14px;text-transform:uppercase}
+.result p{font-size:15px;color:#3C4642;max-width:56ch}
+.alts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.alt{border:1px solid #D5CDBB;padding:10px 13px;font-size:12.5px;text-align:left;line-height:1.4;transition:.16s}
+.alt:hover{border-color:var(--bronze)}
+.alt b{font-weight:600;color:var(--verdigris);display:block}
+.alt span{color:var(--fog);font-size:11.5px}
+.capture{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid #DDD5C4}
+.capture input{flex:1 1 210px;min-width:0;background:#fff;border:1px solid #D5CDBB;padding:13px 14px;font-size:14.5px}
+.capture input:hover{border-color:var(--bronze)}
+.captureask{font-size:14.5px;color:var(--ink);margin-top:14px;font-weight:500}
+.btn{background:var(--ink);color:var(--ivory);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  padding:15px 24px;transition:.2s;white-space:nowrap}
+.btn:hover{background:var(--verdigris)}
+.btn.rev{background:var(--ivory);color:var(--ink);border:1px solid var(--ink)}
+.btn.rev:hover{background:var(--ink);color:var(--ivory)}
+
+/* ---------- INTRO ---------- */
+.intro .disp{font-size:clamp(24px,3.6vw,40px);max-width:26ch;font-weight:300;line-height:1.28}
+.intro .disp i{color:var(--verdigris)}
+.statrow{display:flex;gap:clamp(24px,5vw,64px);flex-wrap:wrap;margin-top:40px;padding-top:26px;
+  border-top:1px solid #D9D1BF}
+.stat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog)}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-weight:400;color:var(--ink);
+  letter-spacing:0;text-transform:none;margin-bottom:4px}
+
+/* ---------- ROOMS ---------- */
+.rooms{background:var(--linen)}
+.roomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);margin-top:48px}
+@media(max-width:900px){.roomgrid{grid-template-columns:1fr}}
+.room .ph{aspect-ratio:4/5}
+.room .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(15,22,20,.5));z-index:2;pointer-events:none}
+.roombody{padding:20px 4px 0}
+.roombody h3{font-size:clamp(24px,2.6vw,30px);font-weight:400}
+.roombody .cap{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog);margin:7px 0 11px}
+.roombody p{font-size:14.5px;color:#4A5450;max-width:40ch}
+.roombody .price{margin-top:13px;font-size:13px;color:var(--verdigris);font-weight:600;letter-spacing:.04em}
+.roombody .price s{color:var(--fog);font-weight:400;margin-left:8px}
+
+/* ---------- LIGHT TIMELINE (signature) ---------- */
+.light{background:var(--ink);color:var(--ivory);overflow:hidden}
+.light .lede{color:#9AA6A0}
+.strip{display:flex;gap:clamp(14px,2vw,24px);margin-top:52px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--bronze) transparent}
+.moment{flex:0 0 min(78vw,420px);scroll-snap-align:start}
+.moment .ph{aspect-ratio:3/2}
+.moment .t{font-family:var(--display);font-size:26px;color:#E9D9B8;margin:16px 0 4px}
+.moment .t small{font-size:12px;font-family:var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--bronze);margin-left:10px;vertical-align:middle}
+.moment p{font-size:14px;color:#9AA6A0;max-width:38ch}
+
+/* ---------- NUMBERS ---------- */
+.numbers .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+@media(max-width:880px){.numbers .split{grid-template-columns:1fr}}
+.pricetable{border-top:1px solid #D9D1BF}
+.prow{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:15px 2px;border-bottom:1px solid #D9D1BF;
+  font-size:14px;align-items:baseline}
+.prow.head{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog);border-bottom-color:var(--bronze)}
+.prow .rm{font-family:var(--display);font-size:19px}
+.prow .v{font-weight:600;color:var(--verdigris)}
+.prow .v small{display:block;font-weight:400;color:var(--fog);font-size:11px;letter-spacing:.04em}
+.footnote{font-size:12.5px;color:var(--fog);margin-top:14px;line-height:1.7;max-width:46ch}
+
+/* ---------- QUOTE ---------- */
+.quote{background:var(--linen)}
+.bigq{font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(26px,4.2vw,46px);line-height:1.24;max-width:24ch}
+.bigq b{font-weight:400;color:var(--verdigris)}
+.attr{margin-top:22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog)}
+.people{margin-top:54px;padding-top:30px;border-top:1px solid #D9D1BF;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.pp .nm{font-family:var(--display);font-size:23px}
+.pp .rl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin:5px 0 8px}
+.pp p{font-size:13.5px;color:#4A5450}
+
+/* ---------- DATES ---------- */
+.daterow{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:14px;align-items:center;
+  padding:18px 2px;border-bottom:1px solid #D9D1BF;font-size:14.5px}
+.daterow.head{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog);border-bottom-color:var(--bronze);padding:10px 2px}
+.daterow .d{font-family:var(--display);font-size:21px}
+.daterow .tagv{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--verdigris);
+  border:1px solid var(--verdigris);padding:2px 7px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.daterow .p{font-weight:600;color:var(--verdigris)}
+.daterow .ask{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);
+  border:1px solid #D5CDBB;padding:9px 14px;transition:.16s;white-space:nowrap}
+.daterow .ask:hover{border-color:var(--bronze);color:var(--ink)}
+@media(max-width:680px){.daterow{grid-template-columns:1fr auto}.daterow .rm2,.daterow.head .rm2,.daterow .p2,.daterow.head .p2{display:none}}
+
+/* ---------- VISIT ---------- */
+.visit{background:var(--ink);color:var(--ivory);text-align:center}
+.visit h2{margin:14px auto 16px}
+.visit .lede{margin:0 auto;color:#9AA6A0}
+.visit .btn{margin-top:34px;background:var(--bronze);color:var(--ink)}
+.visit .btn:hover{background:#C3A470}
+
+/* ---------- TOAST ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,150%);z-index:100;
+  width:min(440px,92vw);background:var(--ivory);color:var(--ink);border-top:2px solid var(--bronze);
+  padding:18px 20px;transition:transform .4s cubic-bezier(.2,.8,.3,1);box-shadow:0 22px 60px rgba(10,16,14,.38)}
+.toast.show{transform:translate(-50%,0)}
+.toast .th{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);
+  margin-bottom:7px;display:flex;justify-content:space-between}
+.toast .tb{font-size:14.5px;line-height:1.6}
+.toast .tb b{color:var(--verdigris)}
+
+footer{padding:60px 0 70px;color:var(--fog);font-size:13.5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:34px}
+.fgrid h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:600;margin-bottom:13px}
+.fgrid a{display:block;margin-bottom:8px}
+.fgrid a:hover{color:var(--ink)}
+.buildnote{margin-top:48px;padding-top:24px;border-top:1px solid #D9D1BF;font-size:11.5px;line-height:1.9;color:#98A09B}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <div class="mark">Halcyon <i>Point</i></div>
+    <div class="navlinks">
+      <a href="#rooms">Rooms</a><a href="#numbers">Pricing</a><a href="#dates">Open dates</a><a href="#visit">Visit</a>
+    </div>
+    <a class="navcta" href="#top" onclick="focusDate(event)">Check your date</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <figure class="ph warm" id="phHero">
+    <div class="fallback"><span>Hero — the terrace at golden hour, water behind<br>swap: IMG.hero</span></div>
+  </figure>
+  <div class="veil"></div>
+  <div class="heroin">
+    <span class="eyebrow" style="color:#E9D9B8">Bayville · Long Island Sound · Est. 1974</span>
+    <h1>The light at seven o'clock is <em>why people book here.</em></h1>
+    <p class="herosub">A single-event estate on the North Shore. Twelve acres, three rooms, one wedding at a time — and a western exposure that does the decorating for you.</p>
+
+    <div class="checker">
+      <label class="checklbl" for="dateIn">Start with your date</label>
+      <div class="checkrow">
+        <input type="date" id="dateIn" min="2026-08-01" max="2028-12-31" value="2027-10-16" aria-label="Your wedding date">
+        <button class="gobtn" onclick="checkDate()">Is it open? →</button>
+      </div>
+      <p class="hint">An answer in one second — no form, no phone call, no "someone will be in touch."</p>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= INTRO ================= -->
+<section class="intro"><div class="wrap">
+  <span class="eyebrow">The property</span>
+  <p class="disp" style="margin-top:16px">We host one wedding at a time — never two, never a golf outing on the lawn while you're dressing upstairs. <i>The whole point of twelve acres is that they're yours.</i></p>
+  <div class="statrow">
+    <div class="stat"><b>12</b>acres on the Sound</div>
+    <div class="stat"><b>1</b>wedding at a time</div>
+    <div class="stat"><b>3</b>rooms, 30–200 guests</div>
+    <div class="stat"><b>&lt;60s</b>to answer an inquiry</div>
+  </div>
+</div></section>
+
+<!-- ================= ROOMS ================= -->
+<section class="rooms" id="rooms"><div class="wrap">
+  <span class="eyebrow">Three rooms</span>
+  <h2 style="margin:14px 0 12px">Each with its own weather.</h2>
+  <p class="lede">Pick by the size of your list and the temperature of the evening you want. Every price below is all-in — dinner, five-hour open bar, service, tax.</p>
+
+  <div class="roomgrid">
+    <article class="room">
+      <figure class="ph" id="phWaterline">
+        <div class="fallback"><span>The Waterline — dressed, dusk<br>through the glass · swap: IMG.waterline</span></div>
+      </figure>
+      <div class="roombody">
+        <h3>The Waterline</h3>
+        <div class="cap">110 – 200 guests · terrace on the Sound</div>
+        <p>Forty feet of west-facing glass and a terrace the length of it. The room the property was built around.</p>
+        <div class="price">Saturdays from $195 <s>· Nov–Apr $145</s></div>
+      </div>
+    </article>
+    <article class="room">
+      <figure class="ph glass" id="phConservatory">
+        <div class="fallback"><span>The Conservatory — glasshouse,<br>candlelit dinner · swap: IMG.conservatory</span></div>
+      </figure>
+      <div class="roombody">
+        <h3>The Conservatory</h3>
+        <div class="cap">70 – 120 guests · the walled garden</div>
+        <p>A 1920s iron glasshouse — dinner and dancing under the sky, whatever the sky is doing.</p>
+        <div class="price">Saturdays from $175 <s>· Nov–Apr $128</s></div>
+      </div>
+    </article>
+    <article class="room">
+      <figure class="ph hearth" id="phAnchorage">
+        <div class="fallback"><span>The Anchorage — one long table,<br>firelight · swap: IMG.anchorage</span></div>
+      </figure>
+      <div class="roombody">
+        <h3>The Anchorage</h3>
+        <div class="cap">30 – 60 guests · the 1890s boathouse</div>
+        <p>Chestnut beams, a working fireplace, one long table if you want it. For weddings that would rather be a very good dinner than a production.</p>
+        <div class="price">Saturdays from $155 <s>· Nov–Apr $112</s></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ================= LIGHT TIMELINE ================= -->
+<section class="light"><div class="wrap">
+  <span class="eyebrow">The signature</span>
+  <h2 style="margin:14px 0 12px;color:var(--ivory)">An evening, in order of light.</h2>
+  <p class="lede">Most venues show you rooms. The thing you're actually choosing is how the evening moves — so here is ours, by the clock.</p>
+
+  <div class="strip">
+    <div class="moment">
+      <figure class="ph" id="phT1"><div class="fallback"><span>4:30 — the lawn, empty,<br>chairs set · swap: IMG.t1</span></div></figure>
+      <div class="t">4:30 <small>The lawn</small></div>
+      <p>Set and silent. The last hour the property belongs to us and not to you.</p>
+    </div>
+    <div class="moment">
+      <figure class="ph warm" id="phT2"><div class="fallback"><span>6:10 — cocktails on the terrace,<br>sun on the water · swap: IMG.t2</span></div></figure>
+      <div class="t">6:10 <small>The terrace</small></div>
+      <p>Cocktail hour runs long here. Nobody has ever wanted to come inside on time.</p>
+    </div>
+    <div class="moment">
+      <figure class="ph warm" id="phT3"><div class="fallback"><span>7:02 — the hour the property<br>is named for · swap: IMG.t3</span></div></figure>
+      <div class="t">7:02 <small>The name of the place</small></div>
+      <p>The sun hits the water at eye level through forty feet of glass. We schedule dinner around it.</p>
+    </div>
+    <div class="moment">
+      <figure class="ph hearth" id="phT4"><div class="fallback"><span>11:58 — last dance, terrace<br>doors open · swap: IMG.t4</span></div></figure>
+      <div class="t">11:58 <small>Last dance</small></div>
+      <p>Doors open, October air, everyone still here. Contracts run to midnight; a third of couples buy the extra hour.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="numbers" id="numbers"><div class="wrap">
+  <div class="split">
+    <div>
+      <span class="eyebrow">What it costs</span>
+      <h2 style="margin:14px 0 16px">The number <em>is</em> the number.</h2>
+      <p class="lede" style="margin-bottom:18px">Every figure we publish is all-in: dinner, five-hour open bar, cocktail hour, cake, service and tax. There is no second number at the tasting.</p>
+      <p class="lede">Most venues in our tier won't print a price. We think making you call for it is a poor way to begin something that's supposed to be built on trust.</p>
+    </div>
+    <div>
+      <div class="pricetable">
+        <div class="prow head"><div>Room</div><div>Saturday, in season</div><div>Saturday, Nov–Apr</div></div>
+        <div class="prow"><div class="rm">The Waterline</div><div class="v">$195<small>per guest, all-in</small></div><div class="v">$145<small>per guest, all-in</small></div></div>
+        <div class="prow"><div class="rm">The Conservatory</div><div class="v">$175<small>per guest, all-in</small></div><div class="v">$128<small>per guest, all-in</small></div></div>
+        <div class="prow"><div class="rm">The Anchorage</div><div class="v">$155<small>per guest, all-in</small></div><div class="v">$112<small>per guest, all-in</small></div></div>
+      </div>
+      <p class="footnote">Fridays and Sundays run 15–20% under Saturday. Ceremony on the lawn is $1,800 flat — chairs, arbor, sound, rehearsal, rain plan — and it appears in every estimate on this site, never later. November through April is the least-known thing about this property: the light off the water is better in October than July.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= QUOTE ================= -->
+<section class="quote"><div class="wrap">
+  <p class="bigq">"We looked at eleven venues. This was the only one that told us <b>the price before we gave them a phone number.</b>"</p>
+  <div class="attr">Maeve &amp; Colin · The Waterline · June 2026</div>
+
+  <div class="people">
+    <div class="pp"><div class="nm">Marguerite Vail</div><div class="rl">Owner</div>
+      <p>Second generation. On the property nearly every Saturday since 2009. She'll be at your rehearsal.</p></div>
+    <div class="pp"><div class="nm">Jonah Restrepo</div><div class="rl">Events director</div>
+      <p>Answers most inquiries himself, including the 2am ones. Fourteen years, six hundred weddings. Whoever replies tonight runs your day.</p></div>
+    <div class="pp"><div class="nm">Sena Okafor</div><div class="rl">Executive chef</div>
+      <p>Builds the menu with you rather than handing you one. Bring your grandmother's recipe; she means it.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= OPEN DATES ================= -->
+<section id="dates"><div class="wrap">
+  <span class="eyebrow">Open dates</span>
+  <h2 style="margin:14px 0 12px">The next Saturdays still open,<br>with the price on them.</h2>
+  <p class="lede">Updated the moment a contract signs. Ask about any of them and you'll hear back in under a minute.</p>
+  <div style="margin-top:40px" id="dateList"></div>
+</div></section>
+
+<!-- ================= VISIT ================= -->
+<section class="visit" id="visit"><div class="wrap">
+  <span class="eyebrow">Visit</span>
+  <h2>Come see it at seven o'clock.</h2>
+  <p class="lede" style="max-width:44ch">Tours run 45 minutes and we set the room before you arrive — nobody should have to imagine it. Evening slots exist for exactly one reason.</p>
+  <button class="btn" onclick="toast('Tours','This is the homepage demo — the live build books the slot right here, and confirmation lands in about ten seconds. Day or night.')">Book a tour</button>
+</div></section>
+
+<div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="mark" style="margin-bottom:14px">Halcyon <i>Point</i></div>
+      <p style="line-height:1.9">14 Ransom Beach Road<br>Bayville, New York 11709<br>(516) 555-0140</p>
+    </div>
+    <div><h4>The rooms</h4><a href="#rooms">The Waterline</a><a href="#rooms">The Conservatory</a><a href="#rooms">The Anchorage</a></div>
+    <div><h4>Planning</h4><a href="#numbers">Pricing</a><a href="#dates">Open dates</a><a href="#visit">Book a tour</a></div>
+    <div><h4>The promise</h4><p style="line-height:1.9">One wedding at a time.<br>Every price all-in.<br>Answers in under a minute,<br>including at 2am.</p></div>
+  </div>
+  <div class="buildnote">
+    Demonstration homepage — Halcyon Point is a fictional venue. The framed panels are placeholder slots:
+    paste licensed photo URLs into the IMG block at the top of the script (six lines) and the design fills in.
+    Availability and pricing run on real logic against sample data.
+  </div>
+</div></footer>
+
+<script>
+/* ============================================================
+   IMG — paste licensed photography URLs here. That's the whole swap.
+   Leave a value '' and its designed placeholder frame stays.
+   ============================================================ */
+const IMG = {
+  hero:'',          // terrace + water, golden hour, guests mid-cocktail
+  waterline:'',     // ballroom dressed, candlelight, dusk through glass
+  conservatory:'',  // glasshouse dinner, greenery, string light / candles
+  anchorage:'',     // one long table, taper candles, wood beams, firelight
+  t1:'', t2:'', t3:'', t4:''   // lawn set · terrace cocktails · sunset thru glass · last dance
+};
+function mountImages(){
+  const map={hero:'phHero',waterline:'phWaterline',conservatory:'phConservatory',anchorage:'phAnchorage',
+    t1:'phT1',t2:'phT2',t3:'phT3',t4:'phT4'};
+  for(const k in map){ if(!IMG[k]) continue;
+    const fig=document.getElementById(map[k]); const im=new Image();
+    im.alt=''; im.loading = k==='hero' ? 'eager' : 'lazy';
+    im.onload=()=>{fig.prepend(im)}; im.src=IMG[k];
+  }
+}
+
+/* ---------- availability engine (deterministic sample data) ---------- */
+const ROOMS=[
+  {id:'waterline',name:'The Waterline',cap:200,price:{sat:195,fri:165,sun:155,off:145}},
+  {id:'conservatory',name:'The Conservatory',cap:120,price:{sat:175,fri:150,sun:140,off:128}},
+  {id:'anchorage',name:'The Anchorage',cap:60,price:{sat:155,fri:135,sun:125,off:112}}
+];
+const OFF=[10,11,0,1,2,3];
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967295}
+function tier(d){const w=d.getDay();return w===6?'sat':w===5?'fri':w===0?'sun':null}
+function isOff(m){return OFF.includes(m)}
+function priceFor(r,d){const t=tier(d);if(!t)return null;
+  return isOff(d.getMonth())&&t==='sat'?r.price.off:r.price[t]}
+function booked(r,d){const t=tier(d);if(!t)return true;
+  const base=isOff(d.getMonth())?.22:(t==='sat'?.82:t==='fri'?.5:.38);
+  return hash(r.id+d.toISOString().slice(0,10))<base}
+function fmt(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function fmtS(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+function money(n){return '$'+Math.round(n).toLocaleString()}
+function allIn(g,per){const f=g*per,s=f*.22,x=(f+s)*.08625;return f+s+x+1800}
+
+/* ---------- hero checker ---------- */
+function focusDate(e){e&&e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>document.getElementById('dateIn').focus(),450)}
+function checkDate(){
+  const v=document.getElementById('dateIn').value; if(!v)return;
+  const d=new Date(v+'T12:00:00'); const box=document.getElementById('result');
+  const open=ROOMS.filter(r=>!booked(r,d)); const t=tier(d); let html='';
+  if(!t){
+    html=`<div class="verdict">${fmt(d)} is a <i>weekday.</i></div>
+    <div class="meta">We host them — Thursdays run $98 per guest, all-in</div>
+    <p>Most people land on a weekday because their Saturday was gone somewhere else. Worth knowing what a Friday costs before you settle.</p>
+    ${cap('Send me Friday and Sunday pricing')}`;
+  } else if(open.length){
+    const r=open[0],p=priceFor(r,d),off=isOff(d.getMonth());
+    html=`<div class="verdict"><i>Open.</i> ${fmt(d)}.</div>
+    <div class="meta">${open.map(x=>x.name+' · '+money(priceFor(x,d))+'/guest').join(' &nbsp;·&nbsp; ')}${off?' · off-season rate':''}</div>
+    <p>For 150 guests in ${r.name} that's about <b style="color:var(--verdigris);font-weight:600">${money(allIn(150,p))}</b> all-in — dinner, open bar, service, tax and the ceremony. The number is the number.</p>
+    ${cap('Hold it 48 hours while you talk it over')}`;
+  } else {
+    const alts=nearby(d,4);
+    html=`<div class="verdict">${fmt(d)} is <i>taken.</i></div>
+    <div class="meta">Booked in all three rooms — the nearest open dates:</div>
+    <div class="alts">${alts.map(a=>`<button class="alt" onclick="jumpTo('${a.iso}')"><b>${fmtS(a.d)}</b><span>${a.room} · ${money(a.price)}/guest${a.off?' · off-season':''}</span></button>`).join('')}</div>
+    ${cap('Send me every open date in '+d.getFullYear())}`;
+  }
+  box.innerHTML=html; box.classList.add('show');
+}
+function cap(ask){return `<p class="captureask">${ask}?</p>
+  <div class="capture"><input type="email" id="capEmail" placeholder="you@email.com" aria-label="Your email">
+  <button class="btn" onclick="submitCap()">Send it</button></div>`}
+function nearby(d,n){const out=[];
+  for(let i=1;i<=200&&out.length<n;i++)for(const s of[1,-1]){
+    const c=new Date(d);c.setDate(c.getDate()+i*s);
+    if(!tier(c))continue;const r=ROOMS.find(r=>!booked(r,c));if(!r)continue;
+    const iso=c.toISOString().slice(0,10);
+    if(out.some(o=>o.iso===iso))continue;
+    out.push({d:c,iso,room:r.name,price:priceFor(r,c),off:isOff(c.getMonth())});
+    if(out.length>=n)break}
+  return out.sort((a,b)=>a.d-b.d)}
+function jumpTo(iso){document.getElementById('dateIn').value=iso;checkDate();
+  document.getElementById('result').scrollIntoView({block:'center'})}
+function submitCap(){const el=document.getElementById('capEmail'),v=(el&&el.value||'').trim();
+  if(!v.includes('@')){toast('Check the email','That address is missing an @.');return}
+  toast('Sent','On its way now, not tomorrow. <b>Jonah</b> just got a push with your date on it — this is the part the live build automates.');el.value=''}
+
+/* ---------- open Saturdays ---------- */
+function nextOpenSaturdays(n){
+  const out=[];const d=new Date();d.setDate(d.getDate()+1);
+  while(out.length<n){
+    if(d.getDay()===6){const r=ROOMS.find(r=>!booked(r,d));
+      if(r)out.push({d:new Date(d),iso:d.toISOString().slice(0,10),room:r.name,price:priceFor(r,d),off:isOff(d.getMonth())})}
+    d.setDate(d.getDate()+1)}
+  return out}
+function renderDates(){
+  const rows=nextOpenSaturdays(5);
+  document.getElementById('dateList').innerHTML=
+  `<div class="daterow head"><div>Date</div><div class="rm2">Room</div><div class="p2">Per guest, all-in</div><div></div></div>`+
+  rows.map(r=>`<div class="daterow">
+    <div class="d">${fmtS(r.d)}${r.off?'<span class="tagv">value season</span>':''}</div>
+    <div class="rm2" style="color:var(--fog)">${r.room}</div>
+    <div class="p p2">${money(r.price)}</div>
+    <button class="ask" onclick="jumpTo('${r.iso}');focusDate()">Ask about it</button>
+  </div>`).join('')}
+
+/* ---------- toast ---------- */
+let tt;function toast(h,b){const el=document.getElementById('toastEl');
+  el.innerHTML=`<div class="th"><span>${h}</span><span>Halcyon Point</span></div><div class="tb">${b}</div>`;
+  el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),6500)}
+
+mountImages();renderDates();
+</script>
+</body>
+</html>
