@@ -411,7 +411,8 @@ footer{padding:60px 0 70px;color:var(--fog);font-size:13.5px}
    Leave a value '' and its designed placeholder frame stays.
    ============================================================ */
 const IMG = {
-  hero:'',          // terrace + water, golden hour, guests mid-cocktail
+  hero:'',          // terrace + water, golden hour, guests mid-cocktail — also the video poster
+  heroVideo:'',     // the 7:02 loop — 10s locked-off mp4, silent; poster shows until it streams
   waterline:'',     // ballroom dressed, candlelight, dusk through glass
   conservatory:'',  // glasshouse dinner, greenery, string light / candles
   anchorage:'',     // one long table, taper candles, wood beams, firelight
@@ -424,6 +425,13 @@ function mountImages(){
     const fig=document.getElementById(map[k]); const im=new Image();
     im.alt=''; im.loading = k==='hero' ? 'eager' : 'lazy';
     im.onload=()=>{fig.prepend(im)}; im.src=IMG[k];
+  }
+  if(IMG.heroVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const fig=document.getElementById('phHero'); const v=document.createElement('video');
+    v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; v.setAttribute('playsinline','');
+    if(IMG.hero) v.poster=IMG.hero;
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+    v.src=IMG.heroVideo; fig.appendChild(v);
   }
 }
 
